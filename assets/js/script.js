@@ -294,4 +294,67 @@ document.addEventListener('keydown', function (e) {
     }
 });
 
-console.log('Empyrean Website - Ready!');
+// ===========================
+// ENHANCED HOVER ANIMATIONS
+// ===========================
+
+// Add glow effect to buttons on hover
+document.querySelectorAll('button, .nav-link').forEach(element => {
+    element.addEventListener('mouseenter', function () {
+        this.style.transition = 'all 0.3s ease';
+    });
+});
+
+// ===========================
+// PARALLAX EFFECT FOR HERO
+// ===========================
+
+window.addEventListener('scroll', function () {
+    const shapes = document.querySelectorAll('.shape');
+    const scrollY = window.scrollY;
+    
+    shapes.forEach((shape, index) => {
+        const offset = scrollY * (0.5 + index * 0.2);
+        shape.style.transform = `translateY(${offset}px)`;
+    });
+});
+
+// ===========================
+// ENHANCED CARD ANIMATIONS
+// ===========================
+
+// Add staggered animation to service cards on load
+document.addEventListener('DOMContentLoaded', function () {
+    const cards = document.querySelectorAll('.service-card, .feature-item, .team-card');
+    cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.animation = `fadeInUp 0.6s ease-out ${index * 0.1}s forwards`;
+    });
+});
+
+// ===========================
+// INTERACTIVE ELEMENT TRACKING
+// ===========================
+
+// Add a subtle glow effect when hovering over interactive elements
+document.querySelectorAll('.service-card, .team-card, .feature-item').forEach(card => {
+    card.addEventListener('mouseenter', function () {
+        this.style.background = 'linear-gradient(135deg, rgba(0, 147, 233, 0.05), rgba(255, 215, 0, 0.05))';
+    });
+    
+    card.addEventListener('mouseleave', function () {
+        this.style.background = '';
+    });
+});
+
+// ===========================
+// SMOOTH PAGE TRANSITIONS
+// ===========================
+
+// Add fade in effect when page loads
+window.addEventListener('load', function () {
+    document.body.style.transition = 'opacity 0.5s ease';
+    document.body.style.opacity = '1';
+});
+
+console.log('Empyrean Website - Enhanced with Advanced Animations!');

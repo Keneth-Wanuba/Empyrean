@@ -642,8 +642,9 @@ body {
 }
 
 .team-card:hover {
-    transform: translateY(-10px);
+    transform: translateY(-10px) scale(1.05);
     box-shadow: var(--shadow);
+    animation: wobble 0.5s ease-in-out;
 }
 
 .team-image {
@@ -661,7 +662,7 @@ body {
 }
 
 .team-card:hover .team-image img {
-    transform: scale(1.1);
+    transform: scale(1.1) rotate(5deg);
 }
 
 .team-card h3 {
