@@ -134,6 +134,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     
     observeCounters();
+    loadTips();
 });
 
 // ===========================
@@ -161,6 +162,59 @@ document.querySelectorAll('.service-card, .team-card, .feature-item').forEach(ca
     card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
     observer.observe(card);
 });
+
+// ===========================
+// CODING TIPS SLIDESHOW
+// ===========================
+
+let codingTips = [];
+let tipIndex = 0;
+
+function showTip(index) {
+    const tipText = document.getElementById('tip-text');
+    const tipCard = document.querySelector('.tip-card');
+    if (!tipText || codingTips.length === 0) return;
+    tipIndex = index % codingTips.length;
+    tipText.style.opacity = 0;
+    if (tipCard) {
+        tipCard.classList.remove('pop');
+    }
+    setTimeout(() => {
+        tipText.textContent = codingTips[tipIndex];
+        tipText.style.opacity = 1;
+        if (tipCard) {
+            tipCard.classList.add('pop');
+        }
+    }, 300);
+}
+
+function nextTip() {
+    if (codingTips.length === 0) return;
+    let newIndex;
+    do {
+        newIndex = Math.floor(Math.random() * codingTips.length);
+    } while (newIndex === tipIndex && codingTips.length > 1);
+    showTip(newIndex);
+}
+
+function prevTip() {
+    // for simplicity, previous also picks a random tip
+    nextTip();
+}
+
+function loadTips() {
+    fetch('assets/coding_tips.txt')
+        .then(res => res.text())
+        .then(text => {
+            codingTips = text.split('\n').map(t => t.trim()).filter(t => t);
+            if (codingTips.length) {
+                const startIndex = Math.floor(Math.random() * codingTips.length);
+                showTip(startIndex);
+                setInterval(nextTip, 8000);
+            }
+        })
+        .catch(err => console.error('Could not load tips:', err));
+}
 
 // ===========================
 // HAMBURGER MENU (Mobile)

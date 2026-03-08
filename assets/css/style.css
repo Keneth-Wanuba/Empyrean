@@ -297,6 +297,121 @@ body {
     display: block;
 }
 
+
+.tips-section {
+    padding: 4rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #fff, #f0f8ff);
+    border-radius: 20px;
+    box-shadow: var(--shadow-gold);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 1s ease-out;
+}
+
+.tips-section::before {
+    content: "</>";
+    position: absolute;
+    font-size: 10rem;
+    color: var(--gold-light);
+    opacity: 0.05;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.tips-container {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.tips-title {
+    font-size: 2rem;
+    color: var(--primary-dark);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 5px var(--gold-color);
+}
+
+.tip-card {
+    background: var(--bg-white);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    position: relative;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.6s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.95); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.tip-card.pop {
+    animation: pop 0.6s ease;
+}
+
+.tip-card p {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: var(--text-dark);
+    margin: 0;
+    transition: opacity 0.4s ease;
+}
+
+.tip-controls {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.tip-btn {
+    background: rgba(0,0,0,0.1);
+    border: none;
+    color: var(--primary-dark);
+    font-size: 1.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    pointer-events: all;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.tip-btn:hover {
+    background: var(--primary-light);
+    transform: scale(1.1);
+}
+
+.tip-btn:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 600px) {
+    .tips-title {
+        font-size: 1.5rem;
+    }
+    .tip-card p {
+        font-size: 1rem;
+    }
+    .tip-controls {
+        display: none; /* hide buttons for simplicity on small screens */
+    }
+}
+
+/* restore previous carousel-image rule */
+
 .carousel-item img {
     width: 100%;
     height: 400px;

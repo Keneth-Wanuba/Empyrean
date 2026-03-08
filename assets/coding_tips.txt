@@ -1,0 +1,55 @@
+Keep your functions short and focused.
+Write meaningful variable and function names.
+Comment why you're doing something, not what you're doing.
+Avoid premature optimization; first make it work, then make it fast.
+Use version control for every project, even small ones.
+Test your code frequently while developing.
+Refactor regularly to keep code maintainable.
+Use linters and formatters to enforce style consistency.
+Learn the fundamentals before using frameworks.
+DRY: don't repeat yourself.
+Avoid global variables in JavaScript.
+Prefer immutable data structures where possible.
+Understand the problem before writing code.
+Write code as if the person reading it will be a violent psychopath who knows where you live.
+Receive and handle errors, dont just ignore them.
+Practice the KISS principle: Keep It Simple, Stupid.
+Use descriptive commit messages in git.
+Break big problems into smaller, manageable pieces.
+Use meaningful constants instead of magic numbers.
+Document APIs and important decisions.
+Use code reviews to catch mistakes and spread knowledge.
+Profile before optimizing to know where the real bottlenecks are.
+Avoid deep nesting by returning early or using guards.
+Name booleans in a way that makes their value clear (isEnabled, hasItems).
+Default to safe values when processing user input.
+Automate repetitive tasks with scripts.
+Use modular design: separate concerns into modules or classes.
+Make your code robust to handle unexpected input.
+Learn one language well; use others as needed.
+Follow the single responsibility principle for classes and methods.
+Write unit tests for critical code paths.
+Use meaningful error messages when throwing exceptions.
+Backup your work frequently.
+Keep dependencies up to date but review changes.
+Use feature flags for risky releases.
+Optimize only after measuring.
+Read other peoples code to learn new techniques.
+Ask for help when you're stuck; pair programming helps.
+Avoid overengineering; aim for the simplest solution that works.
+Use consistent indentation and whitespace.
+Know your tools (editor, debugger, profiler) well.
+Validate inputs to functions and APIs.
+Use semantic versioning for libraries you publish.
+Make your code self-explanatory; good code often needs fewer comments.
+Cache results when it greatly improves performance.
+Use asynchronous programming carefully to avoid race conditions.
+Keep security in mind: sanitize user input, avoid leaks.
+Use data structures that match your problem (arrays, maps, sets).
+Be mindful of floating-point precision issues.
+Use a debugger rather than inserting print statements.
+Reject requests that are malformed or unauthorized.
+Stay curious and keep learning new technologies.
+Keep a backup of your credentials and secrets out of code.
+Practice clean coding habits daily.
+Share your knowledge through documentation or mentoring.
