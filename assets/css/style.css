@@ -136,18 +136,41 @@ body {
 }
 
 .hero-content {
-    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
     z-index: 10;
     animation: fadeInUp 1s ease-out;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.hero-text {
+    grid-column: 1;
+    text-align: left;
+}
+
+.hero-tips {
+    grid-column: 2;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    animation: slideInRight 1.5s ease-out;
 }
 
 .hero-title {
-    font-size: 4rem;
+    font-size: 3.5rem;
     color: var(--bg-white);
     margin-bottom: 1rem;
     font-weight: 800;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
     animation: slideInDown 1s ease-out;
+}
 }
 
 .hero-subtitle {
@@ -243,6 +266,133 @@ body {
 }
 
 /* ===========================
+   CODING TIPS IN HERO
+   =========================== */
+
+.hero-tips {
+    flex: 1;
+    max-width: 400px;
+}
+
+.tips-title {
+    font-size: 1.5rem;
+    color: var(--bg-white);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 5px var(--gold-color);
+    animation: slideInLeft 1.2s ease-out;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tips-title i {
+    color: var(--gold-color);
+    animation: pulse 2s infinite;
+}
+
+.tip-card {
+    background: var(--bg-white);
+    padding: 1.5rem 3rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    position: relative;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.6s ease;
+    animation: glowPulse 3s ease-in-out infinite alternate;
+    border-left: 4px solid var(--primary-color);
+}
+
+.tip-card p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--text-dark);
+    margin: 0;
+    transition: opacity 0.4s ease;
+}
+
+.tip-controls {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.tip-btn {
+    background: rgba(0,0,0,0.1);
+    border: none;
+    color: var(--primary-dark);
+    font-size: 1.2rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    pointer-events: all;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.tip-btn:hover {
+    background: var(--primary-light);
+    transform: scale(1.1);
+}
+
+.tip-btn:active {
+    transform: scale(0.95);
+}
+
+@keyframes glowPulse {
+    0% { box-shadow: var(--shadow), 0 0 10px rgba(255, 215, 0, 0.3); }
+    100% { box-shadow: var(--shadow), 0 0 20px rgba(255, 215, 0, 0.6); }
+}
+
+@keyframes pop {
+    0% { transform: scale(0.95); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.tip-card.pop {
+    animation: pop 0.6s ease;
+}
+
+@media (max-width: 768px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        text-align: center;
+    }
+    .hero-text {
+        grid-column: 1;
+        text-align: center;
+    }
+    .hero-tips {
+        grid-column: 1;
+        order: -1; /* tips first on mobile */
+        max-width: 100%;
+        padding: 1rem;
+    }
+    .tips-title {
+        font-size: 1.2rem;
+        justify-content: center;
+    }
+    .tip-card {
+        padding: 1rem 2rem;
+    }
+    .tip-card p {
+        font-size: 0.95rem;
+    }
+    .tip-controls {
+        display: none; /* hide buttons on small screens */
+    }
+}
+
+/* ===========================
    CAROUSEL SECTION
    =========================== */
 
@@ -296,121 +446,6 @@ body {
 .carousel-item.active {
     display: block;
 }
-
-
-.tips-section {
-    padding: 4rem 2rem;
-    max-width: 900px;
-    margin: 0 auto;
-    background: linear-gradient(135deg, #fff, #f0f8ff);
-    border-radius: 20px;
-    box-shadow: var(--shadow-gold);
-    position: relative;
-    overflow: hidden;
-    animation: fadeInUp 1s ease-out;
-}
-
-.tips-section::before {
-    content: "</>";
-    position: absolute;
-    font-size: 10rem;
-    color: var(--gold-light);
-    opacity: 0.05;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-}
-
-.tips-container {
-    text-align: center;
-    padding: 2rem 1rem;
-}
-
-.tips-title {
-    font-size: 2rem;
-    color: var(--primary-dark);
-    margin-bottom: 1.5rem;
-    text-shadow: 0 0 5px var(--gold-color);
-}
-
-.tip-card {
-    background: var(--bg-white);
-    padding: 2rem;
-    border-radius: 15px;
-    box-shadow: var(--shadow);
-    position: relative;
-    min-height: 120px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    transition: transform 0.6s ease;
-}
-
-@keyframes pop {
-    0% { transform: scale(0.95); }
-    50% { transform: scale(1.02); }
-    100% { transform: scale(1); }
-}
-
-.tip-card.pop {
-    animation: pop 0.6s ease;
-}
-
-.tip-card p {
-    font-size: 1.25rem;
-    line-height: 1.4;
-    color: var(--text-dark);
-    margin: 0;
-    transition: opacity 0.4s ease;
-}
-
-.tip-controls {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: space-between;
-    transform: translateY(-50%);
-    pointer-events: none;
-}
-
-.tip-btn {
-    background: rgba(0,0,0,0.1);
-    border: none;
-    color: var(--primary-dark);
-    font-size: 1.5rem;
-    padding: 0.5rem 1rem;
-    border-radius: 50%;
-    cursor: pointer;
-    box-shadow: var(--shadow-sm);
-    pointer-events: all;
-    transition: background 0.3s ease, transform 0.3s ease;
-}
-
-.tip-btn:hover {
-    background: var(--primary-light);
-    transform: scale(1.1);
-}
-
-.tip-btn:active {
-    transform: scale(0.95);
-}
-
-@media (max-width: 600px) {
-    .tips-title {
-        font-size: 1.5rem;
-    }
-    .tip-card p {
-        font-size: 1rem;
-    }
-    .tip-controls {
-        display: none; /* hide buttons for simplicity on small screens */
-    }
-}
-
-/* restore previous carousel-image rule */
 
 .carousel-item img {
     width: 100%;

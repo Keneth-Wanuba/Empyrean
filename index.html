@@ -35,28 +35,26 @@
     <!-- Hero Section -->
     <section id="home" class="hero" style="background: linear-gradient(rgba(0, 147, 233, 0.5), rgba(0, 147, 233, 0.5)), url('assets/images/pexels-xexusdesigner-777001.jpg') center/cover no-repeat;">
         <div class="hero-content">
-            <h1 class="hero-title">Welcome to Empyrean</h1>
-            <p class="hero-subtitle">Leading Excellence in IT Education & Innovation</p>
-            <button class="cta-btn">Get Started</button>
+            <div class="hero-tips">
+                <h2 class="tips-title"><i class="fas fa-code"></i> Daily Coding Tip</h2>
+                <div class="tip-card">
+                    <p id="tip-text">Loading tips...</p>
+                    <div class="tip-controls">
+                        <button class="tip-btn prev" onclick="prevTip()">&#9664;</button>
+                        <button class="tip-btn next" onclick="nextTip()">&#9654;</button>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-text">
+                <h1 class="hero-title">Welcome to Empyrean</h1>
+                <p class="hero-subtitle">Leading Excellence in IT Education & Innovation</p>
+                <button class="cta-btn">Get Started</button>
+            </div>
         </div>
         <div class="floating-shapes">
             <div class="shape shape-1"></div>
             <div class="shape shape-2"></div>
             <div class="shape shape-3"></div>
-        </div>
-    </section>
-
-    <!-- Coding Tips Slideshow -->
-    <section id="coding-tips" class="tips-section">
-        <div class="tips-container">
-            <h2 class="tips-title">Random Coding Tips</h2>
-            <div class="tip-card">
-                <p id="tip-text">Loading tips...</p>
-                <div class="tip-controls">
-                    <button class="tip-btn prev" onclick="prevTip()">&#9664;</button>
-                    <button class="tip-btn next" onclick="nextTip()">&#9654;</button>
-                </div>
-            </div>
         </div>
     </section>
 
